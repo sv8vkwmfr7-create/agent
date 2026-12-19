@@ -1,82 +1,36 @@
-# DeepSeek Harness 桌面版（Windows）
+# DeepSeek Harness Desktop · Windows
 
-把 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的网页版（`npx @deepseek-ai/dsh web`，默认跑在 `http://127.0.0.1:3080`）**封装成一个原生 Windows 桌面程序**，并绑定一个全局快捷键，不用每次都开命令行、开浏览器。
+[简体中文](#中文) · [English](#english)
 
-> 窗口用系统自带的 **Edge WebView2** 渲染（和 Edge 同内核，不是 Chromium 套壳），所以桌面 app 本身只有几 MB；Node 运行时已经一起打包，**解压即用，零安装**。
+## 中文
 
-[![最新版本](https://img.shields.io/github/v/release/sv8vkwmfr7-create/agent?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2294F2)](https://github.com/sv8vkwmfr7-create/agent/releases)
+在 Windows 独立窗口里使用 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)。启动器用 WebView2 显示本地 `dsh web`，再次启动会聚焦已有窗口。
 
-<a href="https://github.com/sv8vkwmfr7-create/agent/releases">
-  <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%A1%8C%E9%9D%A2%E7%89%88-2294F2?style=for-the-badge" alt="下载桌面版"/>
-</a>
+**[下载 Windows x64 压缩包 · v1.0.1](https://github.com/sv8vkwmfr7-create/agent/releases/download/v1.0.1/DeepSeekHarness-win64.zip)**　·　[全部发布记录](https://github.com/sv8vkwmfr7-create/agent/releases)　·　[源码构建](agent/src/build.md)
 
----
+1. 在 Windows 10/11 上解压整个 ZIP，确认系统已安装 Edge WebView2，双击 `DeepSeekHarness.exe`。
+2. 使用在线模型时，在程序目录的 `.env` 或用户环境变量里设置 `DEEPSEEK_API_KEY`。请勿提交密钥。离线启动仅指本地界面。
+3. 如需 `Ctrl+Alt+D`，在 Windows 桌面快捷方式的「属性 → 快捷键」中绑定。关闭窗口后，本地服务可能继续运行。
 
-## ✨ 特性
+**版本区别**　v1.0.3 的源码支持检查引擎更新，该标签没有附带 ZIP。需要此功能时请从源码构建。克隆后从仓库根目录进入 `agent/src`。
 
-- 🐳 **原生桌面窗口**：蓝鲸图标，任务栏 / 右键菜单 / Alt-Tab 都是 DeepSeek 蓝鲸，不再是 Python 小蛇。
-- ⌨️ **全局快捷键 `Ctrl + Alt + D`**：随时一键唤起 / 聚焦窗口（单实例，重复按不会开一堆窗口）。
-- 📦 **自带 Node 运行时**：下载包里已经包含 Node.js，不需要你先装 Node。
-- 📡 **离线启动（v1.0.1）**：`@deepseek-ai/dsh` 依赖已随包分发，首次启动**无需联网**，也不依赖对方电脑的 Node/npm 版本。
-- 🔄 **自动更新（v1.0.3）**：启动时自动检查 npm 版本，发现新版本一键 `npm install` 即可更新引擎，无需重新下载 zip。
-- 🚫 **无终端窗口（v1.0.1）**：全程静默启动，不再闪现命令行窗口。
-- ⚡ **秒开（v1.0.1）**：服务就绪后热启动秒开；本地模式跳过 npm 缓存扫描。
-- 🪶 **轻量**：不依赖 Electron，借助系统 WebView2。
-- 🔑 **支持 API Key / 环境变量**：通过 `.env` 文件或系统环境变量注入（如 `DEEPSEEK_API_KEY`）。
+## English
 
----
+Open [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) in a single Windows window. The launcher displays the local `dsh web` service in WebView2 and focuses the existing window on subsequent launches.
 
-## 📥 下载（两种方式）
+**[Download for Windows x64 · v1.0.1](https://github.com/sv8vkwmfr7-create/agent/releases/download/v1.0.1/DeepSeekHarness-win64.zip)** · [Release history](https://github.com/sv8vkwmfr7-create/agent/releases) · [Build guide](agent/src/build.md)
 
-### 方式一：下载预编译包（最方便，推荐）
+1. Extract the entire archive on Windows 10 or 11 with Edge WebView2 installed. Run `DeepSeekHarness.exe`.
+2. For hosted models, set `DEEPSEEK_API_KEY` in a local `.env` beside the executable or in your user environment. Keep credentials private. The bundled interface can start offline, while hosted inference requires connectivity.
+3. To use `Ctrl+Alt+D`, assign it in the Windows shortcut properties. Closing the window can leave the local service running.
 
-1. 打开本仓库的 **Releases** 页面（右侧或仓库顶部 `Releases`）。
-2. 下载 **`DeepSeekHarness-win64.zip`**。
-3. 解压到任意目录（例如 `D:\Apps\DeepSeekHarness\`）。
-4. 双击里面的 **`DeepSeekHarness.exe`** 即可启动。
+The v1.0.3 source includes an engine update prompt. Its release has no ZIP attached. To build that version, start in `agent/src` relative to the repository root. Check `dsh-desktop.log` for launcher errors and `dsh-server.log` for service errors. The `dsh-quit.py` helper sends a quit request to the desktop instance.
 
-> ✅ 包内已含 Node.js 与 dsh 应用本体，无需安装任何东西、无需联网。解压即用。
-
-### 方式二：从源码自己构建（适合想改代码的开发者）
-
-见 `agent/src/build.md`。需要本机有 Python 3.13+ 和 Node.js 22+。
+The wrapper is distributed under MIT terms as stated by the project. See the upstream repository for engine licensing. The whale icon belongs to its brand owner.
 
 ---
 
-## 🚀 使用教程
-
-### 1. 启动
-
-- **方式 A（双击）**：直接双击 `DeepSeekHarness.exe`。
-- **方式 B（快捷键）**：在桌面建一个指向 `DeepSeekHarness.exe` 的快捷方式，并给它设快捷键 `Ctrl + Alt + D`：
-  - 右键 `DeepSeekHarness.exe` → **发送到 → 桌面快捷方式**。
-  - 右键桌面那个快捷方式 → **属性** → **快捷方式** → **快捷键** → 按下 `Ctrl + Alt + D` → 确定。
-  - 之后任何时候按 `Ctrl + Alt + D` 就能唤起窗口。
-  - 嫌麻烦也可以用仓库里的 `create-shortcut.py`（需要本机有 Python + `pywin32`）自动建好带热键的快捷方式。
-
-### 2. 配置 API Key（如需要）
-
-DeepSeek Harness 可能需要 API Key 才能用。任选一种方式：
-
-- **方法一（推荐）**：在 `DeepSeekHarness.exe` 所在目录新建 `.env` 文件：
-  ```ini
-  DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxx
-  ```
-  启动器会自动把它注入到 dsh 服务进程。
-- **方法二**：在 Windows「系统属性 → 高级 → 环境变量」里添加用户级 `DEEPSEEK_API_KEY`。
-
-### 3. 自动更新引擎
-
-启动时如果检测到 npm 上有新版本的 dsh 引擎，加载窗口会显示「发现新版本」提示，点击「更新引擎」即可一键 `npm install`，完成后自动重启服务。也可以跳过，不影响正常使用。
-
-### 4. 关闭与退出
-
-- 关闭窗口即退出桌面版；`dsh web` 服务进程会保留，下次启动更快。
-- 想彻底退出服务：运行 `agent/src/dsh-quit.py`（需本机 Python）。
-
----
-
-## 🔧 排错
+## 排错与版本记录 · Troubleshooting and history
 
 启动器日志：`dsh-desktop.log`
 dsh web 服务日志：`dsh-server.log`
@@ -85,7 +39,7 @@ dsh web 服务日志：`dsh-server.log`
 
 | 现象 | 排查 |
 | --- | --- |
-| 窗口空白 / 打不开 | 先看 `dsh-server.log`；v1.0.1 起已离线内置 dsh，若日志出现 npm 报错，可尝试删除安装目录重解压。 |
+| 窗口空白 / 打不开 | 先看 `dsh-server.log`；v1.0.1 起已离线内置 dsh，若日志出现 npm 报错，可尝试解压到新目录后重试。 |
 | 提示找不到 Node | 预编译包已自带 Node；若你是用源码构建的版本，请确保本机装有 Node.js 22+ 并在 PATH 中。 |
 | 任务栏图标不是蓝鲸 | 确保你是直接运行 `DeepSeekHarness.exe`（图标已内嵌），而不是 `.py` 脚本。 |
 | 快捷键没反应 | 右键快捷方式 → 属性 → 快捷键重新按一下；或注销重登一次。确认 `.lnk` 在桌面 / 开始菜单。 |
@@ -126,12 +80,12 @@ dsh web 服务日志：`dsh-server.log`
 ```
 ├── README.md                     本说明
 ├── dsh_desktop.py                桌面启动器源码（Python + pywebview）
-├── dsh-quit.py                   退出服务的小助手
+├── dsh-quit.py                   桌面窗口退出助手
 ├── .env.example                  环境变量模板
 ├── assets/
 │   └── deepseek-whale.ico        DeepSeek 官方蓝鲸图标
 ├── agent/
-│   ├── README.md                 面向用户的详细文档
+│   ├── README.md                 包装器构建入口
 │   ├── LICENSE                   MIT
 │   ├── PUBLISH.md                发布指南
 │   ├── publish.ps1               一键发布脚本
