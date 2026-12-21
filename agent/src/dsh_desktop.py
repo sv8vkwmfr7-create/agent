@@ -328,7 +328,8 @@ def resolve_dsh(force_npx=False):
             return [bin_cmd, "web"], "local:app dsh.cmd", False
         if os.path.exists(bin_sh):
             return [bin_sh, "web"], "local:app dsh(sh)", False
-    return [NPX, "-y", "@deepseek-ai/dsh", "web"], "npx -y @deepseek-ai/dsh", True
+    package = "@deepseek-ai/dsh@0.1.1-rc.1"
+    return [NPX, "-y", package, "web"], f"npx -y {package}", True
 
 
 def _dsh_bin_entry():
