@@ -1,0 +1,4 @@
+pywebview
+pywin32
+pyinstaller
+pythonnet>=3.1

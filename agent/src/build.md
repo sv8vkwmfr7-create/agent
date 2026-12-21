@@ -20,13 +20,12 @@
 ```bash
 # 1) 克隆本仓库
 git clone https://github.com/sv8vkwmfr7-create/agent.git
-cd agent/src
+cd agent/agent/src
 
 # 2) 建虚拟环境并装依赖（pywebview 会顺带拉 pythonnet / clr_loader）
 python -m venv .venv
 .venv\Scripts\activate
-pip install pywebview pywin32
-pip install pyinstaller
+python -m pip install --require-hashes -r ..\..\requirements.lock
 ```
 
 `src/` 目录结构（构建前）：
