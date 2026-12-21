@@ -9,15 +9,14 @@
 
 **前置条件**
 - 本机已安装 Git。
-- 一个具有 `repo` 权限的 GitHub Personal Access Token（PAT，classic）：
-  GitHub → 右上角头像 → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token，勾选 **`repo`**（全部子项），生成后复制。
+- 配置 Git 凭据管理器用于推送，另备 GitHub API 令牌用于创建发布。只授予目标仓库所需权限，如需新建仓库还需相应权限。
 
 **执行**
 在本机打开 PowerShell，进入 `agent` 目录，运行：
 
 ```powershell
 cd C:\Users\ASYS\dsh-desktop\agent
-.\publish.ps1 -Token ghp_你的token
+.\publish.ps1
 ```
 
 脚本会自动完成：
@@ -26,7 +25,7 @@ cd C:\Users\ASYS\dsh-desktop\agent
 3. 创建 Release `v1.0.3`；
 4. 上传 `DeepSeekHarness-win64.zip` 作为下载附件。
 
-> Token 只在命令里用一次，不会写入任何文件。用完可在 GitHub 撤销该 token。
+> 按隐藏提示输入令牌。旧脚本可能将令牌写入 origin 和命令历史。若曾使用，请撤销旧令牌，执行 `git remote set-url origin https://github.com/sv8vkwmfr7-create/agent.git`，并清理相关历史记录。
 
 ---
 
