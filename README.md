@@ -113,6 +113,6 @@ dsh web 服务日志：`dsh-server.log`
 `dsh_desktop.py` 启动时：
 
 1. 通过本地控制端口实现**单实例**（重复启动只聚焦已有窗口）。
-2. 若 `http://127.0.0.1:3080` 尚未运行，则用自带的 Node 执行 `npx -y @deepseek-ai/dsh web` 拉起服务。
+2. 若 `http://127.0.0.1:3080` 尚未运行，则优先使用本地引擎。需要联网回退时执行 `npx -y @deepseek-ai/dsh@0.1.1-rc.1 web`，版本与内置引擎一致。
 3. 等到服务就绪后，用 **pywebview（Edge WebView2）** 打开一个原生窗口加载该地址。
 4. 蓝鲸图标内嵌在 exe 资源里，所以任务栏 / 菜单都显示鲸鱼。
